@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="현대적인 디자인의 클래식 테트리스 게임. 키보드와 터치 모두 지원합니다.">
+    <title>Antigravity Tetris</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Ambient Background -->
+        <div class="ambient-bg">
+            <div class="ambient-orb orb-1"></div>
+            <div class="ambient-orb orb-2"></div>
+            <div class="ambient-orb orb-3"></div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <div class="logo-container">
+                    <h1 class="game-logo">
+                        <span class="logo-line">ANTI</span>
+                        <span class="logo-line accent">GRAVITY</span>
+                        <span class="logo-sub">T E T R I S</span>
+                    </h1>
+                </div>
+                <button id="btn-start" class="btn-primary">
+                    <span class="btn-icon">▶</span>
+                    <span>게임 시작</span>
+                </button>
+                <div class="controls-hint">
+                    <p><kbd>←</kbd> <kbd>→</kbd> 이동 &nbsp; <kbd>↑</kbd> 회전 &nbsp; <kbd>↓</kbd> 소프트 드롭 &nbsp; <kbd>Space</kbd> 하드 드롭</p>
+                    <p class="touch-hint">📱 터치: 스와이프로 조작</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-layout">
+                <!-- Left Panel: Hold & Info -->
+                <aside class="side-panel left-panel">
+                    <div class="panel-card" id="hold-panel">
+                        <h2 class="panel-title">HOLD</h2>
+                        <canvas id="hold-canvas" width="100" height="100"></canvas>
+                    </div>
+                    <div class="panel-card" id="stats-panel">
+                        <div class="stat-item">
+                            <span class="stat-label">SCORE</span>
+                            <span class="stat-value" id="score-display">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">LEVEL</span>
+                            <span class="stat-value" id="level-display">1</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">LINES</span>
+                            <span class="stat-value" id="lines-display">0</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Center: Game Board -->
+                <main class="game-board-container">
+                    <div class="board-frame">
+                        <canvas id="game-canvas"></canvas>
+                        <!-- Line Clear Flash Overlay -->
+                        <div id="line-clear-overlay" class="line-clear-overlay"></div>
+                        <!-- Pause Overlay -->
+                        <div id="pause-overlay" class="overlay hidden">
+                            <div class="overlay-content">
+                                <h2>PAUSED</h2>
+                                <button id="btn-resume" class="btn-secondary">계속하기</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Mobile Controls -->
+                    <div id="mobile-controls" class="mobile-controls">
+                        <div class="mobile-row">
+                            <button class="mobile-btn" id="btn-rotate" aria-label="회전">↻</button>
+                        </div>
+                        <div class="mobile-row">
+                            <button class="mobile-btn" id="btn-left" aria-label="왼쪽">◀</button>
+                            <button class="mobile-btn" id="btn-down" aria-label="아래">▼</button>
+                            <button class="mobile-btn" id="btn-right" aria-label="오른쪽">▶</button>
+                        </div>
+                        <div class="mobile-row">
+                            <button class="mobile-btn wide" id="btn-hard-drop" aria-label="하드 드롭">⤓ DROP</button>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Right Panel: Next -->
+                <aside class="side-panel right-panel">
+                    <div class="panel-card" id="next-panel">
+                        <h2 class="panel-title">NEXT</h2>
+                        <div id="next-queue">
+                            <canvas id="next-canvas-0" width="100" height="100"></canvas>
+                            <canvas id="next-canvas-1" width="100" height="100"></canvas>
+                            <canvas id="next-canvas-2" width="100" height="100"></canvas>
+                        </div>
+                    </div>
+                    <button id="btn-pause" class="btn-icon-only" aria-label="일시정지">⏸</button>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen">
+            <div class="gameover-content">
+                <h2 class="gameover-title">GAME OVER</h2>
+                <div class="final-stats">
+                    <div class="final-stat">
+                        <span class="final-label">최종 점수</span>
+                        <span class="final-value" id="final-score">0</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-label">레벨</span>
+                        <span class="final-value" id="final-level">1</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-label">클리어 라인</span>
+                        <span class="final-value" id="final-lines">0</span>
+                    </div>
+                </div>
+                <button id="btn-restart" class="btn-primary">
+                    <span class="btn-icon">↺</span>
+                    <span>다시 시작</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Combo popup -->
+        <div id="combo-popup" class="combo-popup hidden"></div>
+    </div>
+
+    <script src="tetris.js"></script>
+</body>
+</html>
